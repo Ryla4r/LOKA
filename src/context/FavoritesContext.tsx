@@ -1,5 +1,7 @@
+'use client';
+
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { supabase } from '../../supabase';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { useAuth } from './AuthContext';
 
 interface FavoritesContextType {
@@ -13,6 +15,7 @@ const FavoritesContext = createContext<FavoritesContextType | undefined>(undefin
 const GUEST_KEYS = ['loka_guest_favorites', 'jakita_guest_favorites'];
 
 function readGuestFavorites(): string[] {
+  if (typeof window === 'undefined') return [];
   try {
     for (const key of GUEST_KEYS) {
       const raw = localStorage.getItem(key);
@@ -44,7 +47,7 @@ export const FavoritesProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   useEffect(() => {
     let cancelled = false;
 
-    if (!user) {
+    if (!user || !isSupabaseConfigured) {
       setFavorites(readGuestFavorites());
       setLoading(false);
       return;

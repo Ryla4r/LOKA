@@ -1,7 +1,9 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Place, CategoryType } from '../../types';
 import { Navigation, Star, MapPin, Eye, ExternalLink } from 'lucide-react';
 
@@ -230,7 +232,7 @@ export const JakartaMap: React.FC<JakartaMapProps> = ({
 
                     <div className="mt-3 pt-2.5 border-t border-stone-100 flex items-center gap-1.5">
                       <Link
-                        to={`/place/${place.id}`}
+                        href={`/place/${place.id}`}
                         className="flex-1 text-center bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold py-1.5 px-3 rounded-xl transition-colors flex items-center justify-center gap-1"
                       >
                         <Eye size={12} />

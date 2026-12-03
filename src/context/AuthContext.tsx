@@ -1,3 +1,5 @@
+'use client';
+
 import React, {
   createContext,
   useContext,
@@ -5,7 +7,7 @@ import React, {
   useState,
 } from 'react';
 import type { User } from '@supabase/supabase-js';
-import { supabase } from '../../supabase';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { UserProfile } from '../types';
 
 interface AuthContextType {
@@ -77,7 +79,41 @@ export const AuthProvider: React.FC<{
       await new Promise((resolve) => setTimeout(resolve, 400));
     }
 
-    throw new Error('Profil belum tersedia. Coba muat ulang halaman.');
+    // Fallback jika baris belum dibuat oleh trigger
+    const fallbackName =
+      supabaseUser.user_metadata?.full_name ||
+      supabaseUser.user_metadata?.name ||
+      supabaseUser.email?.split('@')[0] ||
+      'Warga LOKA';
+    const fallbackPhoto = supabaseUser.user_metadata?.avatar_url || '';
+
+    const { data: inserted } = await supabase
+      .from('users')
+      .upsert(
+        {
+          uid: supabaseUser.id,
+          email: supabaseUser.email || '',
+          display_name: fallbackName,
+          photo_url: fallbackPhoto,
+          role: 'user',
+        },
+        { onConflict: 'uid' }
+      )
+      .select('*')
+      .maybeSingle();
+
+    if (inserted) {
+      return toProfile(inserted);
+    }
+
+    return {
+      uid: supabaseUser.id,
+      email: supabaseUser.email || '',
+      displayName: fallbackName,
+      photoURL: fallbackPhoto,
+      role: 'user',
+      createdAt: supabaseUser.created_at || new Date().toISOString(),
+    };
   };
 
   /**
@@ -85,6 +121,11 @@ export const AuthProvider: React.FC<{
    */
   useEffect(() => {
     let mounted = true;
+
+    if (!isSupabaseConfigured) {
+      setLoading(false);
+      return;
+    }
 
     const initializeAuth = async () => {
       try {
@@ -332,10 +373,10 @@ export const AuthProvider: React.FC<{
     const filePath = `${user.id}/profile.${extension}`;
 
     /**
-     * Upload ke bucket "avatar".
+     * Upload ke bucket "avatars".
      */
     const { error: uploadError } = await supabase.storage
-      .from('avatar')
+      .from('avatars')
       .upload(filePath, file, {
         cacheControl: '3600',
         upsert: true,
@@ -353,7 +394,7 @@ export const AuthProvider: React.FC<{
     const {
       data: { publicUrl: basePublicUrl },
     } = supabase.storage
-      .from('avatar')
+      .from('avatars')
       .getPublicUrl(filePath);
 
     /* Nama file sama dipakai ulang, jadi tambahkan ?v= supaya browser memuat foto terbaru. */

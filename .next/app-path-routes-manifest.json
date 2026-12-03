@@ -1,0 +1,23 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/admin/[...slug]/page": "/admin/[...slug]",
+  "/admin/page": "/admin",
+  "/ai/page": "/ai",
+  "/api/groq/route": "/api/groq",
+  "/areas/page": "/areas",
+  "/budget/page": "/budget",
+  "/community/page": "/community",
+  "/compare/page": "/compare",
+  "/explore/page": "/explore",
+  "/favorites/page": "/favorites",
+  "/itinerary/page": "/itinerary",
+  "/login/page": "/login",
+  "/map/page": "/map",
+  "/nearby/page": "/nearby",
+  "/page": "/",
+  "/place/[id]/page": "/place/[id]",
+  "/profile/page": "/profile",
+  "/register/page": "/register",
+  "/transport/page": "/transport"
+}

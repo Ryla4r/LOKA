@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
 import {
   DEFAULT_LOKA_SMART_CONFIG,

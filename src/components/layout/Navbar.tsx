@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Home,
   Compass,
@@ -25,8 +28,8 @@ import { useAuth } from '../../context/AuthContext';
 import { useFavorites } from '../../context/FavoritesContext';
 
 export const Navbar: React.FC = () => {
-  const location = useLocation();
-  const navigate = useNavigate();
+  const pathname = usePathname();
+  const router = useRouter();
   const { user, profile, isAdmin, logout } = useAuth();
   const { favorites } = useFavorites();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -50,7 +53,7 @@ export const Navbar: React.FC = () => {
   // Automatically close drawer when route changes
   useEffect(() => {
     setMobileMenuOpen(false);
-  }, [location.pathname]);
+  }, [pathname]);
 
   // Close drawer on Escape key
   useEffect(() => {
@@ -117,14 +120,14 @@ export const Navbar: React.FC = () => {
     e.preventDefault();
     if (quickSearchInput.trim()) {
       setShowSearchModal(false);
-      navigate(`/explore?q=${encodeURIComponent(quickSearchInput.trim())}`);
+      router.push(`/explore?q=${encodeURIComponent(quickSearchInput.trim())}`);
       setQuickSearchInput('');
     }
   };
 
   const isActive = (path: string) => {
-    if (path === '/' && location.pathname !== '/') return false;
-    return location.pathname.startsWith(path);
+    if (path === '/' && pathname !== '/') return false;
+    return pathname.startsWith(path);
   };
 
   return (
@@ -132,7 +135,7 @@ export const Navbar: React.FC = () => {
       <header className="sticky top-4 z-40 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full transition-all duration-300">
         <div className="bg-white/95 backdrop-blur-md rounded-full px-5 py-3 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-[#EFE9DF] flex items-center justify-between">
           {/* Brand Logo on the left */}
-          <Link to="/" className="flex items-center gap-2.5 group">
+          <Link href="/" className="flex items-center gap-2.5 group">
             <div className="w-9 h-9 rounded-full bg-[#F9DFDF] flex items-center justify-center text-stone-900 font-bold text-base transition-transform group-hover:scale-105">
               <span className="text-[#3D5238]">L</span>
             </div>
@@ -156,7 +159,7 @@ export const Navbar: React.FC = () => {
                 return (
                   <Link
                     key={link.path}
-                    to={link.path}
+                    href={link.path}
                     className={`px-3 py-1.5 rounded-full text-xs xl:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 relative ${
                       active
                         ? 'bg-[#3D5238] text-white shadow-xs'
@@ -180,7 +183,7 @@ export const Navbar: React.FC = () => {
                   return (
                     <Link
                       key={link.path}
-                      to={link.path}
+                      href={link.path}
                       className={`px-3 py-1.5 rounded-full text-xs xl:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 relative ${
                         active
                           ? 'bg-[#3D5238] text-white shadow-xs'
@@ -220,7 +223,7 @@ export const Navbar: React.FC = () => {
                         return (
                           <Link
                             key={f.path}
-                            to={f.path}
+                            href={f.path}
                             onClick={() => setFeaturesDropdownOpen(false)}
                             className={`flex items-start gap-2.5 p-2.5 rounded-xl transition-colors ${
                               active
@@ -246,7 +249,7 @@ export const Navbar: React.FC = () => {
 
                 {/* LOKA AI */}
                 <Link
-                  to="/ai"
+                  href="/ai"
                   className={`px-3 py-1.5 rounded-full text-xs xl:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 ${
                     isActive('/ai')
                       ? 'bg-[#3D5238] text-white shadow-xs'
@@ -259,7 +262,7 @@ export const Navbar: React.FC = () => {
 
                 {/* Favorit with Badge */}
                 <Link
-                  to="/favorites"
+                  href="/favorites"
                   className={`p-1.5 px-2.5 rounded-full text-xs font-semibold transition-all duration-200 flex items-center gap-1 ${
                     isActive('/favorites')
                       ? 'bg-[#3D5238] text-white shadow-xs'
@@ -292,7 +295,7 @@ export const Navbar: React.FC = () => {
             {/* Admin Badge link if admin */}
             {isAdmin && (
               <Link
-                to="/admin"
+                href="/admin"
                 className="hidden lg:flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-full bg-[#EBF1EA] text-[#3D5238] hover:bg-[#dfe9dc] transition-colors border border-[#3D5238]/20"
               >
                 <ShieldCheck size={14} />
@@ -308,12 +311,12 @@ export const Navbar: React.FC = () => {
                   className="flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-full border border-stone-200/90 hover:bg-[#FEFCF3] transition-colors"
                 >
                   <img
-                    src={profile?.photoURL || user.photoURL || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}
+                    src={profile?.photoURL || user.user_metadata?.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}
                     alt="Foto Profil"
                     className="w-7 h-7 rounded-full object-cover border border-stone-200"
                   />
                   <span className="text-xs font-semibold text-stone-800 max-w-[85px] truncate hidden sm:inline">
-                    {profile?.displayName || user.displayName || 'Akun'}
+                    {profile?.displayName || (user.user_metadata?.full_name || user.user_metadata?.name) || 'Akun'}
                   </span>
                 </button>
 
@@ -322,12 +325,12 @@ export const Navbar: React.FC = () => {
                   <div className="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-stone-100 py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                     <div className="px-4 py-2 border-b border-stone-100">
                       <p className="text-xs font-bold text-stone-900 truncate">
-                        {profile?.displayName || user.displayName || 'User'}
+                        {profile?.displayName || (user.user_metadata?.full_name || user.user_metadata?.name) || 'User'}
                       </p>
                       <p className="text-[11px] text-stone-500 truncate">{user.email}</p>
                     </div>
                     <Link
-                      to="/profile"
+                      href="/profile"
                       onClick={() => setUserDropdownOpen(false)}
                       className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
                     >
@@ -335,7 +338,7 @@ export const Navbar: React.FC = () => {
                       Profil Saya
                     </Link>
                     <Link
-                      to="/favorites"
+                      href="/favorites"
                       onClick={() => setUserDropdownOpen(false)}
                       className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
                     >
@@ -343,7 +346,7 @@ export const Navbar: React.FC = () => {
                       Tempat Favorit ({favorites.length})
                     </Link>
                     <Link
-                      to="/itinerary"
+                      href="/itinerary"
                       onClick={() => setUserDropdownOpen(false)}
                       className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
                     >
@@ -351,7 +354,7 @@ export const Navbar: React.FC = () => {
                       Rencana Jalan-Jalan
                     </Link>
                     <Link
-                      to="/budget"
+                      href="/budget"
                       onClick={() => setUserDropdownOpen(false)}
                       className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
                     >
@@ -360,7 +363,7 @@ export const Navbar: React.FC = () => {
                     </Link>
                     {isAdmin && (
                       <Link
-                        to="/admin"
+                        href="/admin"
                         onClick={() => setUserDropdownOpen(false)}
                         className="flex items-center gap-2.5 px-4 py-2 text-xs font-bold text-[#3D5238] hover:bg-[#EBF1EA]/60 transition-colors"
                       >
@@ -373,7 +376,7 @@ export const Navbar: React.FC = () => {
                         onClick={async () => {
                           setUserDropdownOpen(false);
                           await logout();
-                          navigate('/');
+                          router.push('/');
                         }}
                         className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-red-600 hover:bg-red-50 transition-colors text-left"
                       >
@@ -386,7 +389,7 @@ export const Navbar: React.FC = () => {
               </div>
             ) : (
               <Link
-                to="/login"
+                href="/login"
                 className="px-4 py-1.5 rounded-full text-xs font-bold bg-[#3D5238] hover:bg-[#32432E] text-white shadow-xs transition-colors"
               >
                 Masuk
@@ -428,7 +431,7 @@ export const Navbar: React.FC = () => {
         <div className="p-4 sm:p-5 border-b border-[#EFE9DF] bg-white flex items-center justify-between gap-2 shrink-0">
           {/* Brand Logo & Name */}
           <Link
-            to="/"
+            href="/"
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center gap-2.5 group"
           >
@@ -463,14 +466,14 @@ export const Navbar: React.FC = () => {
             {/* User Profile shortcut (only shown if user is authenticated) */}
             {user && (
               <Link
-                to="/profile"
+                href="/profile"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Profil Pengguna"
                 title="Profil Saya"
                 className="p-1 text-stone-600 hover:text-stone-900 hover:bg-[#F9DFDF]/40 rounded-full transition-colors flex items-center justify-center"
               >
                 <img
-                  src={profile?.photoURL || user.photoURL || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}
+                  src={profile?.photoURL || user.user_metadata?.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}
                   alt="Foto Profil"
                   className="w-7 h-7 rounded-full object-cover border border-stone-200"
                 />
@@ -502,7 +505,7 @@ export const Navbar: React.FC = () => {
                 return (
                   <Link
                     key={link.path}
-                    to={link.path}
+                    href={link.path}
                     onClick={() => setMobileMenuOpen(false)}
                     className={`w-full px-3.5 py-2.5 rounded-2xl text-[13.5px] transition-all duration-150 flex items-center justify-between group ${
                       active
@@ -550,7 +553,7 @@ export const Navbar: React.FC = () => {
                 return (
                   <Link
                     key={f.path}
-                    to={f.path}
+                    href={f.path}
                     onClick={() => setMobileMenuOpen(false)}
                     className={`w-full px-3.5 py-2.5 rounded-2xl transition-all duration-150 flex items-center justify-between group ${
                       active
@@ -598,7 +601,7 @@ export const Navbar: React.FC = () => {
                 Administrasi
               </div>
               <Link
-                to="/admin"
+                href="/admin"
                 onClick={() => setMobileMenuOpen(false)}
                 className={`w-full px-3.5 py-2.5 rounded-2xl font-heading font-semibold text-[13.5px] tracking-tight transition-all duration-150 flex items-center gap-3 ${
                   isActive('/admin')
@@ -620,18 +623,18 @@ export const Navbar: React.FC = () => {
           {user ? (
             <div className="space-y-2">
               <Link
-                to="/profile"
+                href="/profile"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-3 p-2 rounded-2xl hover:bg-[#FEFCF3] transition-colors group"
               >
                 <img
-                  src={profile?.photoURL || user.photoURL || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}
+                  src={profile?.photoURL || user.user_metadata?.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}
                   alt="Foto Profil"
                   className="w-9 h-9 rounded-full object-cover border border-stone-200"
                 />
                 <div className="flex-1 min-w-0 text-left">
                   <p className="font-heading font-semibold text-[13px] tracking-tight text-stone-900 truncate group-hover:text-[#3D5238]">
-                    {profile?.displayName || user.displayName || 'Pengguna'}
+                    {profile?.displayName || (user.user_metadata?.full_name || user.user_metadata?.name) || 'Pengguna'}
                   </p>
                   <p className="font-body font-normal text-[11px] text-stone-500 truncate leading-tight mt-0.5">
                     {user.email}
@@ -646,7 +649,7 @@ export const Navbar: React.FC = () => {
                 onClick={async () => {
                   setMobileMenuOpen(false);
                   await logout();
-                  navigate('/');
+                  router.push('/');
                 }}
                 className="w-full py-2 px-3 font-body font-medium text-xs text-red-600 hover:bg-red-50 rounded-xl transition-colors flex items-center justify-center gap-1.5"
               >
@@ -657,14 +660,14 @@ export const Navbar: React.FC = () => {
           ) : (
             <div className="flex items-center gap-2">
               <Link
-                to="/login"
+                href="/login"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex-1 py-2.5 text-center font-heading font-semibold text-xs tracking-tight bg-[#3D5238] hover:bg-[#2F402B] text-white rounded-xl transition-colors shadow-xs"
               >
                 Masuk
               </Link>
               <Link
-                to="/register"
+                href="/register"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex-1 py-2.5 text-center font-heading font-medium text-xs tracking-tight bg-[#FEFCF3] hover:bg-stone-50 border border-stone-200 text-stone-800 rounded-xl transition-colors"
               >
@@ -723,7 +726,7 @@ export const Navbar: React.FC = () => {
                       type="button"
                       onClick={() => {
                         setShowSearchModal(false);
-                        navigate(`/explore?q=${encodeURIComponent(s)}`);
+                        router.push(`/explore?q=${encodeURIComponent(s)}`);
                       }}
                       className="text-xs bg-[#FEFCF3] hover:bg-[#F9DFDF] text-stone-700 px-3 py-1.5 rounded-full border border-stone-200/60 transition-colors"
                     >

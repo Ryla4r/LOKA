@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Star, MapPin, Heart, Sparkles, Flame, Eye } from 'lucide-react';
 import { Place } from '../../types';
 import { useFavorites } from '../../context/FavoritesContext';
@@ -106,7 +108,7 @@ export const PlaceCard: React.FC<PlaceCardProps> = ({ place, featured = false })
           </div>
 
           {/* Place Name */}
-          <Link to={`/place/${place.id}`}>
+          <Link href={`/place/${place.id}`}>
             <h3 className="text-lg sm:text-xl font-bold text-stone-900 group-hover:text-[#3D5238] transition-colors leading-snug line-clamp-1">
               {place.name}
             </h3>
@@ -138,7 +140,7 @@ export const PlaceCard: React.FC<PlaceCardProps> = ({ place, featured = false })
             <span className="font-semibold text-stone-700">{place.openingHours.split('(')[0].trim()}</span>
           </div>
           <Link
-            to={`/place/${place.id}`}
+            href={`/place/${place.id}`}
             className="inline-flex items-center gap-1 text-xs font-bold text-[#3D5238] bg-[#EBF1EA] hover:bg-[#3D5238] hover:text-white px-3.5 py-1.5 rounded-full transition-colors"
           >
             <Eye size={13} />

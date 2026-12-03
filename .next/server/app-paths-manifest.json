@@ -1,0 +1,23 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/admin/[...slug]/page": "app/admin/[...slug]/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/ai/page": "app/ai/page.js",
+  "/api/groq/route": "app/api/groq/route.js",
+  "/areas/page": "app/areas/page.js",
+  "/budget/page": "app/budget/page.js",
+  "/community/page": "app/community/page.js",
+  "/compare/page": "app/compare/page.js",
+  "/explore/page": "app/explore/page.js",
+  "/favorites/page": "app/favorites/page.js",
+  "/itinerary/page": "app/itinerary/page.js",
+  "/login/page": "app/login/page.js",
+  "/map/page": "app/map/page.js",
+  "/nearby/page": "app/nearby/page.js",
+  "/page": "app/page.js",
+  "/place/[id]/page": "app/place/[id]/page.js",
+  "/profile/page": "app/profile/page.js",
+  "/register/page": "app/register/page.js",
+  "/transport/page": "app/transport/page.js"
+}

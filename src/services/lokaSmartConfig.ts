@@ -1,5 +1,4 @@
-import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { db } from '../firebase/config';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { CategoryType, District } from '../types';
 
 export type TransportMode = 'MRT' | 'KRL' | 'TransJakarta' | 'LRT' | 'walking';
@@ -291,7 +290,6 @@ export const DEFAULT_LOKA_SMART_CONFIG: LokaSmartConfig = {
   },
 };
 
-const CONFIG_DOC_PATH = doc(db, 'categories', 'loka-smart-config');
 const LOCAL_CACHE_KEY = 'loka_smart_config_cache_v1';
 
 let inMemoryConfig: LokaSmartConfig | null = null;
@@ -312,34 +310,45 @@ function mergeConfig(partial?: Partial<LokaSmartConfig> | null): LokaSmartConfig
 
 export function getCachedLokaSmartConfig(): LokaSmartConfig {
   if (inMemoryConfig) return inMemoryConfig;
-  try {
-    const raw = localStorage.getItem(LOCAL_CACHE_KEY);
-    if (raw) {
-      inMemoryConfig = mergeConfig(JSON.parse(raw));
-      return inMemoryConfig;
+  if (typeof window !== 'undefined') {
+    try {
+      const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+      if (raw) {
+        inMemoryConfig = mergeConfig(JSON.parse(raw));
+        return inMemoryConfig;
+      }
+    } catch {
+      // Ignore localStorage parse error
     }
-  } catch {
-    // Ignore localStorage parse error
   }
   inMemoryConfig = structuredClone(DEFAULT_LOKA_SMART_CONFIG);
   return inMemoryConfig;
 }
 
 export async function loadLokaSmartConfig(): Promise<LokaSmartConfig> {
-  try {
-    const snap = await getDoc(CONFIG_DOC_PATH);
-    if (snap.exists()) {
-      const merged = mergeConfig(snap.data() as Partial<LokaSmartConfig>);
-      inMemoryConfig = merged;
-      try {
-        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(merged));
-      } catch {
-        // Ignore storage quota error
+  if (isSupabaseConfigured) {
+    try {
+      const { data, error } = await supabase
+        .from('app_config')
+        .select('value')
+        .eq('key', 'loka-smart-config')
+        .maybeSingle();
+
+      if (!error && data?.value) {
+        const merged = mergeConfig(data.value as Partial<LokaSmartConfig>);
+        inMemoryConfig = merged;
+        if (typeof window !== 'undefined') {
+          try {
+            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(merged));
+          } catch {
+            // Ignore storage quota error
+          }
+        }
+        return merged;
       }
-      return merged;
+    } catch (err) {
+      console.warn('Could not load LOKA Smart config from Supabase, using default config:', err);
     }
-  } catch (err) {
-    console.warn('Could not load LOKA Smart config from Firestore, using default config:', err);
   }
   return getCachedLokaSmartConfig();
 }
@@ -350,12 +359,22 @@ export async function saveLokaSmartConfig(config: LokaSmartConfig): Promise<Loka
     updatedAt: new Date().toISOString(),
   };
 
-  await setDoc(CONFIG_DOC_PATH, payload);
+  if (isSupabaseConfigured) {
+    const { error } = await supabase
+      .from('app_config')
+      .upsert({ key: 'loka-smart-config', value: payload }, { onConflict: 'key' });
+    if (error) {
+      console.warn('Could not persist LOKA Smart config to Supabase:', error);
+    }
+  }
+
   inMemoryConfig = payload;
-  try {
-    localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(payload));
-  } catch {
-    // Ignore storage quota error
+  if (typeof window !== 'undefined') {
+    try {
+      localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(payload));
+    } catch {
+      // Ignore storage quota error
+    }
   }
   return payload;
 }

@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Sparkles } from 'lucide-react';
 
 export const Footer: React.FC = () => {
@@ -12,7 +14,7 @@ export const Footer: React.FC = () => {
 
           {/* Brand */}
           <div className="space-y-3">
-            <Link to="/" className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-[#F9DFDF] flex items-center justify-center text-[#3D5238] font-bold text-base">
                 L
               </div>
@@ -38,20 +40,19 @@ export const Footer: React.FC = () => {
 
             <ul className="space-y-2 text-xs sm:text-sm text-stone-600">
               <li>
-                <Link to="/explore" className="hover:text-stone-900 transition-colors">
+                <Link href="/explore" className="hover:text-stone-900 transition-colors">
                   Explore Jakarta
                 </Link>
               </li>
 
               <li>
-                <Link to="/map" className="hover:text-stone-900 transition-colors">
+                <Link href="/map" className="hover:text-stone-900 transition-colors">
                   Peta Interaktif
                 </Link>
               </li>
 
               <li>
-                <Link
-                  to="/transport"
+                <Link href="/transport"
                   className="hover:text-stone-900 transition-colors font-semibold text-[#3D5238]"
                 >
                   Panduan Transportasi Publik
@@ -59,14 +60,13 @@ export const Footer: React.FC = () => {
               </li>
 
               <li>
-                <Link to="/nearby" className="hover:text-stone-900 transition-colors">
+                <Link href="/nearby" className="hover:text-stone-900 transition-colors">
                   Ada Apa di Sekitarku?
                 </Link>
               </li>
 
               <li>
-                <Link
-                  to="/ai"
+                <Link href="/ai"
                   className="hover:text-stone-900 transition-colors flex items-center gap-1.5"
                 >
                   <Sparkles size={13} className="text-[#3D5238]" />
@@ -84,31 +84,31 @@ export const Footer: React.FC = () => {
 
             <ul className="space-y-2 text-xs sm:text-sm text-stone-600">
               <li>
-                <Link to="/itinerary" className="hover:text-stone-900 transition-colors">
+                <Link href="/itinerary" className="hover:text-stone-900 transition-colors">
                   Rencana Jalan-Jalan
                 </Link>
               </li>
 
               <li>
-                <Link to="/budget" className="hover:text-stone-900 transition-colors">
+                <Link href="/budget" className="hover:text-stone-900 transition-colors">
                   Kalkulator Budget Wisata
                 </Link>
               </li>
 
               <li>
-                <Link to="/compare" className="hover:text-stone-900 transition-colors">
+                <Link href="/compare" className="hover:text-stone-900 transition-colors">
                   Bandingkan Destinasi
                 </Link>
               </li>
 
               <li>
-                <Link to="/community" className="hover:text-stone-900 transition-colors">
+                <Link href="/community" className="hover:text-stone-900 transition-colors">
                   Tips & Cerita Komunitas
                 </Link>
               </li>
 
               <li>
-                <Link to="/favorites" className="hover:text-stone-900 transition-colors">
+                <Link href="/favorites" className="hover:text-stone-900 transition-colors">
                   Tempat Favorit Saya
                 </Link>
               </li>
@@ -123,31 +123,31 @@ export const Footer: React.FC = () => {
 
             <ul className="space-y-2 text-xs sm:text-sm text-stone-600">
               <li>
-                <Link to="/areas?district=Jakarta+Pusat" className="hover:text-stone-900 transition-colors">
+                <Link href="/areas?district=Jakarta+Pusat" className="hover:text-stone-900 transition-colors">
                   Jakarta Pusat
                 </Link>
               </li>
 
               <li>
-                <Link to="/areas?district=Jakarta+Selatan" className="hover:text-stone-900 transition-colors">
+                <Link href="/areas?district=Jakarta+Selatan" className="hover:text-stone-900 transition-colors">
                   Jakarta Selatan
                 </Link>
               </li>
 
               <li>
-                <Link to="/areas?district=Jakarta+Barat" className="hover:text-stone-900 transition-colors">
+                <Link href="/areas?district=Jakarta+Barat" className="hover:text-stone-900 transition-colors">
                   Jakarta Barat
                 </Link>
               </li>
 
               <li>
-                <Link to="/areas?district=Jakarta+Utara" className="hover:text-stone-900 transition-colors">
+                <Link href="/areas?district=Jakarta+Utara" className="hover:text-stone-900 transition-colors">
                   Jakarta Utara
                 </Link>
               </li>
 
               <li>
-                <Link to="/areas?district=Jakarta+Timur" className="hover:text-stone-900 transition-colors">
+                <Link href="/areas?district=Jakarta+Timur" className="hover:text-stone-900 transition-colors">
                   Jakarta Timur
                 </Link>
               </li>
@@ -166,8 +166,7 @@ export const Footer: React.FC = () => {
               Temukan cerita dan ruang di Jakarta
             </span>
 
-            <Link
-              to="/admin"
+            <Link href="/admin"
               className="text-stone-400 hover:text-stone-600 transition-colors"
             >
               Admin Portal
