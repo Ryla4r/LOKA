@@ -1,13 +1,13 @@
-# JAKITA — Ada Apa di Jakarta? 🏙️✨
+# LOKA — Ada Apa di Jakarta? 🏙️✨
 
 > **"Bingung mau ke mana? Yuk, cari tahu Jakarta."**  
 > *Platform discovery modern untuk menemukan tempat seru, viral, populer, hidden gem, kuliner legendaris, cafe estetik, museum, taman, dan itinerary di Jakarta.*
 
 ---
 
-## 🌟 Tentang JAKITA
+## 🌟 Tentang LOKA
 
-**JAKITA** (singkatan dari **"Jakarta + Kita"**) lahir dari pertanyaan harian warga dan wisatawan: *"Ada Apa di Jakarta?"*. 
+**LOKA** (singkatan dari **"Lokasi + Jakarta"**) lahir dari pertanyaan harian warga dan wisatawan: *"Ada Apa di Jakarta?"*. 
 
 Aplikasi ini dirancang sebagai produk startup travel modern berkelas dunia yang membantu:
 - 🧳 **Wisatawan & Pendatang** yang baru pertama kali tiba di Jakarta
@@ -43,7 +43,7 @@ Mengikuti konstitusi desain modern dan friendly:
    - Marker kategori berwarna dengan ikon khas.
    - Popup info singkat & tombol *"Petunjuk Arah"* (navigasi eksternal ke GPS).
    - Fitur deteksi lokasi pengguna saat ini.
-5. **JAKITA AI Assistant**
+5. **LOKA AI Assistant**
    - Natural language query parser: memahami wilayah (*Jaksel, Jakpus, PIK, Blok M, dll*), budget (*murah, gratis*), mood (*indoor saat hujan, ramah anak*).
    - Menghasilkan kartu tempat nyata langsung di gelembung obrolan chat.
    - Dilengkapi *Fallback Recommendation Engine* offline jika koneksi AI terganggu.
@@ -67,7 +67,7 @@ Mengikuti konstitusi desain modern dan friendly:
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, React Router v7, Lucide React
 - **Peta:** React Leaflet + OpenStreetMap
 - **Backend / BaaS:** Firebase (Authentication, Cloud Firestore, Firebase Storage)
-- **AI Service:** JAKITA Natural Language Semantic Engine dengan Firestore context matching
+- **AI Service:** LOKA Natural Language Semantic Engine dengan Firestore context matching
 
 ---
 
@@ -75,7 +75,7 @@ Mengikuti konstitusi desain modern dan friendly:
 
 ### 1. Buat Firebase Project
 1. Buka [Firebase Console](https://console.firebase.google.com/)
-2. Klik **"Add project"** dan beri nama proyek (misal: `jakita-app`).
+2. Klik **"Add project"** dan beri nama proyek (misal: `LOKA-app`).
 
 ### 2. Aktifkan Firebase Authentication
 1. Di menu kiri, pilih **Build > Authentication**
