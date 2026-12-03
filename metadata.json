@@ -1,0 +1,6 @@
+{
+  "name": "JAKITA - Ada Apa di Jakarta?",
+  "description": "Platform modern penemuan tempat seru, hidden gem, kuliner viral, wisata, dan itinerary Jakarta.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}
